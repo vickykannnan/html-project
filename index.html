@@ -4,9 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        :root {
+            --ink: #1f2a44;
+            --paper: #fdfaf3;
+            --accent: #d9532b;
+            --soft: #f3ead6;
+            --line: #e2d6bb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid var(--line);
+            background: #fff;
+            flex-wrap: wrap;
+        }
+        nav button {
+            font: inherit;
+            font-size: 1rem;
+            padding: 0.5rem 1.1rem;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+        nav button:hover { background: var(--soft); }
+        nav button[aria-selected="true"] {
+            background: var(--ink);
+            color: #fff;
+        }
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        section[hidden] { display: none; }
+        h1 { font-size: 2.4rem; margin: 0 0 0.5rem; }
+        h2 { font-size: 1.3rem; margin: 2rem 0 0.75rem; color: var(--accent); }
+        .tagline { margin-top: 0; font-style: italic; opacity: 0.8; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        .card {
+            background: #fff;
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+        }
+        .card strong { display: block; font-size: 1.05rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 2px solid var(--line);
+        }
+        th, td {
+            text-align: left;
+            padding: 0.6rem 0.9rem;
+            border-bottom: 1px solid var(--line);
+        }
+        th { background: var(--soft); }
+        ul { padding-left: 1.2rem; }
+    </style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
+    <nav role="tablist" aria-label="Site sections">
+        <button role="tab" id="tab-home" aria-controls="home" aria-selected="true">Home</button>
+        <button role="tab" id="tab-school" aria-controls="school" aria-selected="false">School</button>
+    </nav>
 
+    <main>
+        <section id="home" role="tabpanel" aria-labelledby="tab-home">
+            <h1>Hello, World!</h1>
+            <p>Click the <strong>School</strong> option above to see the school details.</p>
+        </section>
+
+        <section id="school" role="tabpanel" aria-labelledby="tab-school" hidden>
+            <h1>Sunrise Public School</h1>
+            <p class="tagline">Learn &bull; Grow &bull; Shine</p>
+            <p>
+                Sunrise Public School offers quality education from LKG to Class 12,
+                with experienced teachers, modern classrooms, and a strong focus on
+                sports, arts, and values.
+            </p>
+
+            <h2>Quick facts</h2>
+            <div class="cards">
+                <div class="card"><strong>Classes</strong>LKG to 12th Standard</div>
+                <div class="card"><strong>Board</strong>State Board &amp; CBSE</div>
+                <div class="card"><strong>Students</strong>1,200+</div>
+                <div class="card"><strong>Teachers</strong>60+</div>
+            </div>
+
+            <h2>School timings</h2>
+            <table>
+                <thead>
+                    <tr><th>Section</th><th>Days</th><th>Time</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Primary (LKG – 5th)</td><td>Mon – Fri</td><td>8:30 AM – 3:00 PM</td></tr>
+                    <tr><td>Middle (6th – 8th)</td><td>Mon – Sat</td><td>8:30 AM – 3:30 PM</td></tr>
+                    <tr><td>Higher (9th – 12th)</td><td>Mon – Sat</td><td>8:30 AM – 4:00 PM</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Facilities</h2>
+            <ul>
+                <li>Smart classrooms</li>
+                <li>Science and computer labs</li>
+                <li>Library</li>
+                <li>Playground and sports</li>
+                <li>School bus service</li>
+            </ul>
+
+            <h2>Contact</h2>
+            <p>
+                Main Road, Your City &ndash; 600001<br>
+                Phone: +91 00000 00000<br>
+                Email: info@sunriseschool.example
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const tabs = document.querySelectorAll('[role="tab"]');
+        function show(id) {
+            tabs.forEach(tab => {
+                const active = tab.getAttribute('aria-controls') === id;
+                tab.setAttribute('aria-selected', active);
+                document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+            });
+        }
+        tabs.forEach(tab => tab.addEventListener('click', () => {
+            const id = tab.getAttribute('aria-controls');
+            show(id);
+            history.replaceState(null, '', '#' + id);
+        }));
+        if (location.hash === '#school') show('school');
+    </script>
 </body>
 </html>
